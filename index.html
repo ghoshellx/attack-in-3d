@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ATT&amp;CK in 3D</title>
+<meta name="description" content="Interactive 3D map of all three MITRE ATT&CK matrices: Enterprise, Mobile (Android and iOS) and ICS. Every technique is a tower whose height shows how much hackers are recorded using it. Turn and zoom the scene, tap a tower, pick a tool, malware family, group or defence to light up its techniques, or follow a real campaign step by step. A hologram in deep space: glowing crystal towers in zero gravity, blue and cyan where use is low, orange to gold where it is high, in front of a nebula. Also known as an ATT&CK navigator or cyber attack matrix.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#040a14">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>ATT&amp;CK in 3D</h1>
+  <div class="find"><input id="q" type="search" placeholder="Search attacks or tools" aria-label="Search techniques, tools, malware and groups" autocomplete="off"><div id="hits" hidden></div></div>
+</header>
+<div id="pickm" role="group" aria-label="Matrix"><button data-m="e">Enterprise</button><button data-m="a">Android</button><button data-m="o">iOS</button><button data-m="i">ICS</button><button data-l="about">About</button></div>
+<main>
+  <div id="stage">
+    <canvas id="c" aria-label="3D map of attack techniques. The Attacks list holds the same content as text."></canvas>
+    <div id="names" aria-hidden="true"></div><div id="pin" hidden></div><div id="tip" hidden></div>
+    <p id="note"></p>
+    <div id="view"><select id="plat" aria-label="Platform"><option value="">All platforms</option></select><button id="top">From above</button><button id="reset">Reset view</button><button id="back" hidden>All rows</button><button id="prev" hidden>Previous row</button><button id="next" hidden>Next row</button></div>
+  </div>
+  <aside id="panel" hidden aria-live="polite"><button id="close" aria-label="Close panel">Close</button><div id="body"></div></aside>
+</main>
+<nav aria-label="Browse"><button data-l="attacks">Attacks</button><button data-l="tools">Tools</button><button data-l="malware">Malware</button><button data-l="groups">Groups</button><button data-l="campaigns">Campaigns</button><button data-l="defences">Defences</button></nav>
+<script src="data/tactics.js"></script><script src="data/techniques.js"></script><script src="data/software.js"></script><script src="data/groups.js"></script><script src="data/campaigns.js"></script><script src="data/defences.js"></script><script src="data/extra.js"></script>
+<script src="vendor/three.min.js"></script><script src="vendor/OrbitControls.js"></script>
+<script src="app.js"></script><script src="data/examples.js"></script>
+</body>
+</html>
